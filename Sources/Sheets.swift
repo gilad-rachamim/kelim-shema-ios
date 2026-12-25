@@ -13,7 +13,7 @@ struct NusachSheet: View {
                     dismiss()
                 } label: {
                     HStack {
-                        Text("נוסח \(n.name)").foregroundStyle(Color.silver)
+                        Text(n.title).foregroundStyle(Color.silver)
                         Spacer()
                         if n.rawValue == nusachRaw {
                             Image(systemName: "checkmark").accessibilityLabel("נבחר")
@@ -77,7 +77,7 @@ struct SettingsSheet: View {
                 Section("מקורות") {
                     ForEach(Nusach.allCases) { n in
                         let s = Library.siddur(n)
-                        Text("נוסח \(n.name): \(s.version), דרך Sefaria.org, רישיון \(s.license)")
+                        Text(n.title + ": " + s.version + ", דרך Sefaria.org, רישיון " + s.license)
                             .font(.footnote)
                     }
                     Text("האפליקציה אינה פוסקת הלכה. בכל שאלה של מנהג או הלכה שואלים רב.").font(.footnote)
@@ -149,7 +149,7 @@ struct GuideView: View {
                         if page == pages.count - 1 {
                             ForEach(Nusach.allCases) { n in
                                 Button { nusachRaw = n.rawValue } label: {
-                                    Label("נוסח \(n.name)", systemImage: n.rawValue == nusachRaw ? "largecircle.fill.circle" : "circle")
+                                    Label(n.title, systemImage: n.rawValue == nusachRaw ? "largecircle.fill.circle" : "circle")
                                         .frame(maxWidth: .infinity, minHeight: 44)
                                 }
                                 .accessibilityAddTraits(n.rawValue == nusachRaw ? .isSelected : [])

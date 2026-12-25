@@ -28,6 +28,8 @@ struct Siddur: Decodable {
 enum Nusach: String, CaseIterable, Identifiable {
     case ashkenaz, sefard, edot
     var id: String { rawValue }
+    // built by concatenation: interpolating would wrap the name in invisible bidi marks
+    var title: String { "נוסח " + name }
     var name: String {
         switch self {
         case .ashkenaz: return "אשכנז"

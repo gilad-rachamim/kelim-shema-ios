@@ -54,7 +54,7 @@ struct ReaderView: View {
     private var header: some View {
         HStack(spacing: 12) {
             Button { sheet = .nusach } label: {
-                Text("נוסח \(nusach.name)")
+                Text(nusach.title)
                     .font(.footnote.weight(.semibold))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
@@ -165,7 +165,7 @@ struct ReaderView: View {
                 Text("בלחש").font(.caption.weight(.semibold)).foregroundStyle(Color.mist)
             }
             if let label = b.label {
-                Text(isTonight ? "הלילה · \(label)" : label)
+                Text(isTonight ? "הלילה · " + label : label)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(isTonight ? Color.lavender : Color.mist)
             }
@@ -177,7 +177,7 @@ struct ReaderView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
             if let letters = b.letters {
-                Text("(\(letters))").font(.caption).foregroundStyle(Color.mist)
+                Text("(" + letters + ")").font(.caption).foregroundStyle(Color.mist)
             }
             if times > 0 { counter(b, times: times) }
         }
@@ -205,7 +205,7 @@ struct ReaderView: View {
             .background(Color.lavender.opacity(done >= times ? 0.22 : 0.08), in: Capsule())
         }
         .accessibilityLabel("אמרתי")
-        .accessibilityValue("\(done) מתוך \(times)")
+        .accessibilityValue(String(done) + " מתוך " + String(times))
         .accessibilityIdentifier("count-\(b.src)")
     }
 

@@ -28,7 +28,7 @@ struct SkyView: View {
         }
         .accessibilityElement()
         .accessibilityLabel("התקדמות בקריאה")
-        .accessibilityValue("\(Int((progress * 100).rounded())) אחוז")
+        .accessibilityValue(String(Int((progress * 100).rounded())) + " אחוז")
         .accessibilityIdentifier("sky")
     }
 }
