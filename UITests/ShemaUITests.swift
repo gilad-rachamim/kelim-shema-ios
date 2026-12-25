@@ -12,6 +12,7 @@ final class ShemaUITests: XCTestCase {
     }
 
     private func shot(_ name: String) {
+        Thread.sleep(forTimeInterval: 1) // let sheets and page turns finish
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = name
         a.lifetime = .keepAlways
@@ -74,6 +75,7 @@ final class ShemaUITests: XCTestCase {
         counter.tap()
         XCTAssertEqual((counter.value as? String)?.contains("0 מתוך 3"), true)
         scroll(to: app.buttons["להתחיל מההתחלה"])
+        app.swipeUp() // to the very bottom
         XCTAssertTrue(app.staticTexts["לילה טוב"].exists)
         shot("4-good-night")
         let sky = app.descendants(matching: .any)["sky"].firstMatch

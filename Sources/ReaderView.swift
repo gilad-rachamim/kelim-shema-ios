@@ -98,20 +98,26 @@ struct ReaderView: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
                     .frame(maxWidth: .infinity)
+                    // onChange and not a PreferenceKey: the preference never arrived while scrolling,
+                    // so the moon stayed lit to the very end
                     .background(GeometryReader { inner in
-                        Color.clear.preference(key: ScrollFrame.self, value: inner.frame(in: .named("scroll")))
+                        Color.clear.onChange(of: inner.frame(in: .named("scroll")), initial: true) { _, frame in
+                            follow(frame, viewport: outer.size.height)
+                        }
                     })
                 }
                 .id("\(nusachRaw)-\(round)")
                 .coordinateSpace(name: "scroll")
-                .onPreferenceChange(ScrollFrame.self) { frame in
-                    let next = Night.progress(offset: -frame.minY, content: frame.height, viewport: outer.size.height)
-                    if abs(next - progress) > 0.004 {
-                        progress = next
-                        wake()
-                    }
-                }
             }
+        }
+    }
+
+    private func follow(_ frame: CGRect, viewport: CGFloat) {
+        let next = Night.progress(offset: -frame.minY, content: frame.height, viewport: viewport)
+        // the two ends are always taken, so the last step to 100% is not lost
+        if abs(next - progress) > 0.004 || (next != progress && (next == 0 || next == 1)) {
+            progress = next
+            wake()
         }
     }
 
@@ -246,9 +252,4 @@ struct ReaderView: View {
 enum Panel: String, Identifiable {
     case settings, nusach
     var id: String { rawValue }
-}
-
-private struct ScrollFrame: PreferenceKey {
-    static var defaultValue = CGRect.zero
-    static func reduce(value: inout CGRect, nextValue: () -> CGRect) { value = nextValue() }
 }

@@ -124,6 +124,7 @@ struct SettingsSheet: View {
 struct GuideView: View {
     let done: () -> Void
     @State private var page = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage("nusach") private var nusachRaw = Nusach.ashkenaz.rawValue
 
     private let pages: [(icon: String, title: String, text: String)] = [
@@ -142,8 +143,11 @@ struct GuideView: View {
                 }
                 ScrollView {
                     VStack(spacing: 20) {
-                        Image(systemName: pages[page].icon).font(.system(size: 72)).foregroundStyle(Color.lavender)
-                            .padding(.top, 40).accessibilityHidden(true)
+                        // at very large text the picture makes way, so all three nusach choices stay on screen
+                        if !typeSize.isAccessibilitySize {
+                            Image(systemName: pages[page].icon).font(.system(size: 72)).foregroundStyle(Color.lavender)
+                                .padding(.top, 40).accessibilityHidden(true)
+                        }
                         Text(pages[page].title).font(.title.weight(.bold)).multilineTextAlignment(.center)
                         Text(pages[page].text).font(.title3).foregroundStyle(Color.silver).multilineTextAlignment(.center)
                         if page == pages.count - 1 {
