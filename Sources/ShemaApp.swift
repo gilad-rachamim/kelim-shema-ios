@@ -16,7 +16,7 @@ struct ShemaApp: App {
                 .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "he_IL"))
                 .preferredColorScheme(.dark)
-                .tint(.lavender)
+                .tint(Color.lavender)
         }
     }
 }

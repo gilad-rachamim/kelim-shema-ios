@@ -36,7 +36,13 @@ final class ShemaUITests: XCTestCase {
     }
 
     private func scroll(to element: XCUIElement, max: Int = 90) {
-        for _ in 0..<max where !(element.exists && element.isHittable) { app.swipeUp(velocity: .fast) }
+        // far away: fast; close: slow; passed it: back up
+        let height = app.frame.height
+        for _ in 0..<max where !(element.exists && element.isHittable) {
+            let y = element.exists ? element.frame.midY : height * 10
+            if y < height * 0.2 { app.swipeDown(velocity: .slow) }
+            else { app.swipeUp(velocity: y > height * 3 ? .fast : .slow) }
+        }
         XCTAssertTrue(element.exists && element.isHittable, "not reached: \(element)")
     }
 
